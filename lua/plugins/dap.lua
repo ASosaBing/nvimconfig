@@ -39,7 +39,7 @@ return {
           request = "launch",
           program = function()
             -- Prompts for the path to your compiled executable
-              return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+              return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '\\', 'file')
           end,
           cwd = "${workspaceFolder}",
           stopOnEntry = false,

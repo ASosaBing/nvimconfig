@@ -38,7 +38,7 @@ vim.api.nvim_create_user_command('RunCpp', function(opts)
     -- 1. Compile with flags
     -- 2. && (if successful)
     -- 3. Run the executable (./exe_name)
-    local cmd = string.format("clang++ %s %s -o %s && ./%s", flags_str, file, exe_name, exe_name)
+    local cmd = string.format("clang++ %s %s -o %s.exe && .\\%s.exe", flags_str, file, exe_name, exe_name)
 
     -- Execute in a split terminal so you can see the colored output
     vim.cmd('sp | term ' .. cmd)
@@ -61,7 +61,7 @@ vim.api.nvim_create_user_command('RunCppAll', function(opts)
     local exe_name = args[1]
 
     -- Construct the command using *.cpp wildcard
-    local cmd = string.format("clang++ %s *.cpp -o %s && ./%s", flags_str, exe_name, exe_name)
+    local cmd = string.format("clang++ %s *.cpp -o %s.exe && ./%s.exe", flags_str, exe_name, exe_name)
 
     -- Execute in a split terminal
     vim.cmd('sp | term ' .. cmd)
